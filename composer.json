@@ -14,7 +14,7 @@
         "drupal/media_contextual_crop_field_formatter": "^2.0",
         "drupal/media_contextual_crop_fp_adapter": "^2.0",
         "drupal/media_library_media_modify": "^2.0@beta",
-        "drupal/media_library_media_modify_focal_point": "^1.0@alpha",
+        "drupal/media_library_media_modify_focal_point": "^1.0@alpha"
     },
     "version": "1.x-dev"
 }
