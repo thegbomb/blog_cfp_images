@@ -1,0 +1,109 @@
+uuid: fa788d17-e4f9-4568-b0de-a7b5d64061ea
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.blog_post_cfp.field_content
+    - field.field.node.blog_post_cfp.field_description
+    - field.field.node.blog_post_cfp.field_featured_cfp_image
+    - field.field.node.blog_post_cfp.field_tags
+    - node.type.blog_post_cfp
+  module:
+    - layout_builder
+    - layout_discovery
+    - text
+    - user
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: ''
+        components:
+          8e0c8bd8-f1df-4e05-a91e-45067d1f850f:
+            uuid: 8e0c8bd8-f1df-4e05-a91e-45067d1f850f
+            region: content
+            configuration:
+              id: 'field_block:node:blog_post_cfp:field_featured_cfp_image'
+              label: 'Featured image'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_entity_view
+                label: hidden
+                settings:
+                  view_mode: hero
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          d2016e77-f4ba-4b20-8b64-ca75dc8be03e:
+            uuid: d2016e77-f4ba-4b20-8b64-ca75dc8be03e
+            region: content
+            configuration:
+              id: 'field_block:node:blog_post_cfp:field_content'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 1
+            additional: {  }
+          2ea7799c-b891-4d3c-84e3-b7f4a6eb11b6:
+            uuid: 2ea7799c-b891-4d3c-84e3-b7f4a6eb11b6
+            region: content
+            configuration:
+              id: 'field_block:node:blog_post_cfp:field_tags'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: inline
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 2
+            additional: {  }
+        third_party_settings: {  }
+id: node.blog_post_cfp.default
+targetEntityType: node
+bundle: blog_post_cfp
+mode: default
+content:
+  field_content:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_featured_cfp_image:
+    type: entity_reference_entity_view
+    label: above
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_tags:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  content_moderation_control: true
+  field_description: true
+  links: true

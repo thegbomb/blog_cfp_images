@@ -1,0 +1,20 @@
+{
+    "name": "thegbomb/blog_cfp_images",
+    "description": "Blog content type with contextual images using focal point",
+    "type": "drupal-recipe",
+    "license": ["GPL-2.0-or-later"],
+    "require": {
+        "drupal/core": "^10.4 || ^11",
+        "drupal/drupal_cms_ai": "^1.2 || ^2",
+        "drupal/drupal_cms_blog": "^1.2 || ^2",
+        "drupal/drupal_cms_page": "^1.2 || ^2",
+        "drupal/decorative_image_widget": "^1.0",
+        "drupal/focal_point": "^2.1",
+        "drupal/media_contextual_crop": "^2.1",
+        "drupal/media_contextual_crop_field_formatter": "^2.0",
+        "drupal/media_contextual_crop_fp_adapter": "^2.0",
+        "drupal/media_library_media_modify": "^2.0@beta",
+        "drupal/media_library_media_modify_focal_point": "^1.0@alpha",
+    },
+    "version": "1.x-dev"
+}

@@ -1,0 +1,39 @@
+uuid: ffa33521-bbad-4995-9a41-fd4bda30fd8f
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.blog_post_cfp.field_content
+    - field.field.node.blog_post_cfp.field_description
+    - field.field.node.blog_post_cfp.field_featured_cfp_image
+    - field.field.node.blog_post_cfp.field_tags
+    - node.type.blog_post_cfp
+  module:
+    - user
+id: node.blog_post_cfp.teaser
+targetEntityType: node
+bundle: blog_post_cfp
+mode: teaser
+content:
+  field_description:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_featured_cfp_image:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: 4_3_medium
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  content_moderation_control: true
+  field_content: true
+  field_tags: true
+  links: true

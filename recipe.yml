@@ -1,0 +1,45 @@
+name: Blog content type with contextual images using focal point
+type: Content
+description: Adds an blog content type for contextual images using focal point. Requires drupal_cms_blog to be already applied.
+install:
+  - decorative_image_widget
+  - media_library_media_modify
+  - entity_reference_entity_modify
+  - focal_point
+  - media_contextual_crop
+  - media_contextual_crop_field_formatter
+  - media_contextual_crop_fp_adapter
+config:
+  strict: false
+  import:
+    system:
+      - system.menu.main
+  actions:
+    core.entity_form_display.media.image.default:
+      setComponent:
+        name: field_media_image
+        options:
+          third_party_settings:
+            decorative_image_widget:
+              use_decorative_checkbox: true
+    core.entity_form_display.media.image.media_library:
+      setComponent:
+        name: field_media_image
+        options:
+          third_party_settings:
+            decorative_image_widget:
+              use_decorative_checkbox: true
+    field.field.media.image.field_media_image:
+      simpleConfigUpdate:
+        display_default: true
+    field.storage.media.field_media_image:
+      simpleConfigUpdate:
+        display_default: true
+    user.role.content_editor:
+      grantPermissions:
+        - 'create blog_post_cfp content'
+        - 'delete blog_post_cfp revisions'
+        - 'delete any blog_post_cfp content'
+        - 'edit any blog_post_cfp content'
+    workflows.workflow.basic_editorial:
+      addNodeTypes: ['blog_post_cfp']
